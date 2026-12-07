@@ -1,8 +1,5 @@
-Stage D (per-drive splat fit + Difix) result videos exist only on cloud storage, not on this machine.
-Waymo validation drives, 1280x720, 10 fps, 20 s each. Wanted, with the names from the Stage D results table:
-  all_drives_stageD_3way.mp4      (99 s: dense_city, highway, hard_brake, cut_in, night; fitted splats | Stage D | real front camera)
-  dense_city_stageD_3way.mp4
-  hard_brake_stageD_3way.mp4
-  highway_stageD_3way.mp4         (the drive that failed the flicker check, 1.32 vs 1.20)
-  bank_final_3way.mp4             (learned v8 splat bank / bank + Difix / Stage D fit, dense_city)
-Also wanted: the chase-view clips of the own drive from the "v8-scene" group (own Q1 clip only). The same group holds a third-party crash clip that must NOT be used.
+2026-11-24_v8-stage-d_all-drives_splat-fit-difix_3way.mp4 | media/stageD_all_drives_3way.mp4 | gif | 0 | 0
+2026-11-24_v8-stage-d_dense-city_splat-fit-difix_3way.mp4 | media/stageD_dense_city_3way.mp4 | nogif | 0 | 0
+2026-11-24_v8-stage-d_highway_splat-fit-difix_3way.mp4 | media/stageD_highway_3way.mp4 | nogif | 0 | 0
+2026-11-24_v8-stage-d_bank-final_splat-fit-difix_3way.mp4 | media/bank_final_3way.mp4 | nogif | 0 | 0
+2026-11-24_v8-scene_vn-q1-tanbinh_bank-reality-view_5min-v2_small.mp4 | media/v8_bank_q1_5min.mp4 | nogif | 90 | 0

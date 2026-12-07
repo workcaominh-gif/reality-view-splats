@@ -1,0 +1,3 @@
+world_gt/v8/stageD/static.pt | stageD_static.pt | slim=none | fp16 | gated
+world_gt/v8/reality_view/ckpt/actors_v2_best.pt | actors_v2_best.pt | slim=none | fp16 | gated
+world_gt/v8/bundle/v8_world_model.pt | v8_world_model.pt | slim=none | fp16 | gated

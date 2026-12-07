@@ -6,12 +6,28 @@ An attempt to build a Tesla-style "Reality View" from a single dashcam: a third-
 
 ## Demo
 
+![Stage D on five Waymo validation drives](media/stageD_all_drives_3way.gif)
+
+Hero video: [media/stageD_all_drives_3way.mp4](media/stageD_all_drives_3way.mp4) (99 s). Five 20 s Waymo validation drives (dense city, highway, hard brake, cut-in, night). Left to right: the per-drive Gaussian-splat fit, the Stage D photoreal chase view, the real front camera. Stage D uses Waymo's five cameras, ground-truth poses and tracks and a ground-truth future path for the ribbon, so it is an upper bound, not a single-camera result (see "What worked and what failed"). Footage: Waymo Open Dataset (non-commercial, credit Waymo).
+
+### More demos
+
+| Video | What it shows | Footage |
+|---|---|---|
+| [stageD_dense_city_3way.mp4](media/stageD_dense_city_3way.mp4) | Stage D, dense city: splats / Stage D / real camera (flicker 1.95 against 2.55 for the real camera, passes) | Waymo val |
+| [stageD_highway_3way.mp4](media/stageD_highway_3way.mp4) | Stage D, highway, the drive that fails the flicker check (1.32 against 1.20 for the real camera) | Waymo val |
+| [bank_final_3way.mp4](media/bank_final_3way.mp4) | learned v8 splat bank in place of the per-drive fit, dense city: coverage and realism are worse | Waymo val |
+| [v8_bank_q1_5min.mp4](media/v8_bank_q1_5min.mp4) | learned persistent splat bank on the author's own 5-minute drive in Ho Chi Minh City (first 90 s); shows the coverage collapse described below | the author's own recording |
+
+These five files are on the owner's cloud drive and are copied into `media/` by the release script (`media/DRIVE_MEDIA_WANTED.txt`). The file for the bank (`bank_final_3way`) is the "bank final" variant from the cloud index; its exact settings are not documented per file (unverified).
+
+Also in `media/`:
+
 ![Reality6 baseline on the author's own drive](media/preview_q1_baseline.gif)
 
 - [reality6_p1_q1_baseline.mp4](media/reality6_p1_q1_baseline.mp4): real camera, splat-only render, and fixer output, own drive in Ho Chi Minh City (District 1 to Tan Binh). The right panel shows the failure: colour smearing and washed-out detail.
 - [reality_v5_city.mp4](media/reality_v5_city.mp4) and [reality_v7_dense_city_sky_fix.mp4](media/reality_v7_dense_city_sky_fix.mp4): the earlier direct feed-forward splat head from the multi-head model on a Waymo validation drive (credit Waymo, non-commercial). Boxes, top-down view and camera inset are overlaid. Blurry, no photographic texture.
-- Offline 3-D viewer (open `site/index.html` through any static server, or GitHub Pages): two keyframes of the own-drive Gaussian map that you can orbit. `sh scripts/serve_viewer.sh`, then http://localhost:8765/. Checked to load in a desktop browser with WebGL2.
-- Stage D result videos (five Waymo drives) are not on this machine; see `media/DRIVE_MEDIA_WANTED.txt`.
+- Offline 3-D viewer (open `site/index.html` through any static server, or GitHub Pages): two keyframes of the own-drive Gaussian map that you can orbit. `sh scripts/serve_viewer.sh`, then http://localhost:8765/. Loaded and served without errors on 7 December 2026 (index, `viewer.js`, poses and the splat files all returned 200); rendering needs a browser with WebGL2.
 
 ## Results
 
@@ -99,7 +115,11 @@ Details are in `docs/design.md` (design, variants, rules), `docs/stage_d_results
 
 ## How to run
 
-Needs a CUDA GPU; none of this was re-run after extraction (no PyTorch was available on the extraction machine, so import paths and flags are unverified).
+Checked on 7 December 2026: the viewer (`sh scripts/serve_viewer.sh`, needs only Python 3) and byte-compilation of every file in `src/` (torch 2.15.0, Mac). Everything else below needs a CUDA GPU and the gated weights and was not re-run after extraction (unverified).
+
+Look at the existing result first, no GPU: `sh scripts/serve_viewer.sh` and open http://localhost:8765/.
+
+To make your own:
 
 ```bash
 pip install -r requirements.txt
@@ -114,7 +134,7 @@ python make_video.py --clip q1:out/q1 --metrics out/q1/q1_metrics.json --out dem
 
 ## Checkpoints
 
-All weights are gated or on request because they derive from Waymo Open data; none are in this repo. Table with sizes and notes: [CHECKPOINTS.md](CHECKPOINTS.md). Third-party models are downloaded by id.
+All weights are gated or on request because they derive from Waymo Open data; none are in this repo and none go to the public GitHub Release [v1.0](https://github.com/workcaominh-gif/reality-view-splats/releases/tag/v1.0), which carries only the checksums and a pointer to the gated Hugging Face repository (access after confirming Waymo Open Dataset registration). Table with sizes and notes: [CHECKPOINTS.md](CHECKPOINTS.md); the cloud-drive paths are in `release/DRIVE_CHECKPOINTS_WANTED.txt`. Third-party models are downloaded by id.
 
 ## Data and licences
 
