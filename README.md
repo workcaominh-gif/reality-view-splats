@@ -6,7 +6,41 @@ An attempt to build a Tesla-style "Reality View" from a single dashcam: a third-
 
 ## Demo
 
-![Stage D on five Waymo validation drives](media/stageD_all_drives_3way.gif)
+<!-- inline-videos -->
+These play right here on GitHub (smaller copies; the full-quality files are in `media/`).
+
+**Staged all drives 3way** ([full-quality file](media/stageD_all_drives_3way.mp4))
+
+https://github.com/user-attachments/assets/70e0255e-5ac3-4a21-a4fb-05add280880c
+
+**Stage D, dense city: splats / Stage D / real camera (flicker 1.95 against 2.55 for the real camera, passes)** ([full-quality file](media/stageD_dense_city_3way.mp4))
+
+https://github.com/user-attachments/assets/954d2c39-e908-4fd5-bdca-c13771bb34e4
+
+**Stage D, highway, the drive that fails the flicker check (1.32 against 1.20 for the real camera)** ([full-quality file](media/stageD_highway_3way.mp4))
+
+https://github.com/user-attachments/assets/18f06a9e-867f-4c7a-ae97-8aa263f8db87
+
+**learned v8 splat bank in place of the per-drive fit, dense city; this variant is where Difix draws invented cars (failure 6 below)** ([full-quality file](media/bank_final_3way.mp4))
+
+https://github.com/user-attachments/assets/64953cba-2b66-4b10-af20-e1b8eed9d949
+
+**learned persistent splat bank on the author's own 5-minute drive in Ho Chi Minh City (first 90 s); shows the coverage collapse described below** ([full-quality file](media/v8_bank_q1_5min.mp4))
+
+https://github.com/user-attachments/assets/6a176b40-f3af-455f-8898-2b40279ad0e9
+
+**Reality6 p1 q1 baseline** ([full-quality file](media/reality6_p1_q1_baseline.mp4))
+
+https://github.com/user-attachments/assets/3f7981cc-1f50-4602-a072-c65b55e330f3
+
+**Reality v5 city** ([full-quality file](media/reality_v5_city.mp4))
+
+https://github.com/user-attachments/assets/9076ad33-cef9-4052-96ee-c20b05214274
+
+**Reality v7 dense city sky fix** ([full-quality file](media/reality_v7_dense_city_sky_fix.mp4))
+
+https://github.com/user-attachments/assets/a94b1e9c-d82c-4fb0-983c-ec3024207f25
+
 
 Hero video: [media/stageD_all_drives_3way.mp4](media/stageD_all_drives_3way.mp4) (99 s). Five 20 s Waymo validation drives (dense city, highway, hard brake, cut-in, night). Left to right: the per-drive Gaussian-splat fit, the Stage D photoreal chase view, the real front camera. Stage D uses Waymo's five cameras, ground-truth poses and tracks and a ground-truth future path for the ribbon, so it is an upper bound, not a single-camera result (see "What worked and what failed"). Footage: Waymo Open Dataset (non-commercial, credit Waymo).
 
@@ -23,7 +57,6 @@ These five files are on the owner's cloud drive and are copied into `media/` by 
 
 Also in `media/`:
 
-![Reality6 baseline on the author's own drive](media/preview_q1_baseline.gif)
 
 - [reality6_p1_q1_baseline.mp4](media/reality6_p1_q1_baseline.mp4): real camera, splat-only render, and fixer output, own drive in Ho Chi Minh City (District 1 to Tan Binh). The right panel shows the failure: colour smearing and washed-out detail.
 - [reality_v5_city.mp4](media/reality_v5_city.mp4) and [reality_v7_dense_city_sky_fix.mp4](media/reality_v7_dense_city_sky_fix.mp4): the earlier direct feed-forward splat head from the multi-head model on a Waymo validation drive (credit Waymo, non-commercial). Boxes, top-down view and camera inset are overlaid. Blurry, no photographic texture.
