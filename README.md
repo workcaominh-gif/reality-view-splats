@@ -16,7 +16,7 @@ Hero video: [media/stageD_all_drives_3way.mp4](media/stageD_all_drives_3way.mp4)
 |---|---|---|
 | [stageD_dense_city_3way.mp4](media/stageD_dense_city_3way.mp4) | Stage D, dense city: splats / Stage D / real camera (flicker 1.95 against 2.55 for the real camera, passes) | Waymo val |
 | [stageD_highway_3way.mp4](media/stageD_highway_3way.mp4) | Stage D, highway, the drive that fails the flicker check (1.32 against 1.20 for the real camera) | Waymo val |
-| [bank_final_3way.mp4](media/bank_final_3way.mp4) | learned v8 splat bank in place of the per-drive fit, dense city: coverage and realism are worse | Waymo val |
+| [bank_final_3way.mp4](media/bank_final_3way.mp4) | learned v8 splat bank in place of the per-drive fit, dense city; this variant is where Difix draws invented cars (failure 6 below) | Waymo val |
 | [v8_bank_q1_5min.mp4](media/v8_bank_q1_5min.mp4) | learned persistent splat bank on the author's own 5-minute drive in Ho Chi Minh City (first 90 s); shows the coverage collapse described below | the author's own recording |
 
 These five files are on the owner's cloud drive and are copied into `media/` by the release script (`media/DRIVE_MEDIA_WANTED.txt`). The file for the bank (`bank_final_3way`) is the "bank final" variant from the cloud index; its exact settings are not documented per file (unverified).
