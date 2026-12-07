@@ -1,0 +1,12 @@
+# Versions of the Reality6 / Stage D runs were not recorded (unverified). Listed unpinned.
+torch
+numpy
+opencv-python
+diffusers
+transformers
+accelerate
+peft
+gsplat
+lpips
+scipy
+scikit-learn

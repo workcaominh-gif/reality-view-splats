@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>reality-view-splats: Gaussian scene viewer (baseline, not a finished result)</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #11141a; color: #dfe5f0; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; } h2 { font-size: 19px; margin-top: 32px; }
+  .note { background: #2a2230; border-left: 4px solid #d46a6a; padding: 10px 14px; border-radius: 6px; }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  .r3d-wrap { position: relative; background: #9db3cc; border-radius: 10px; overflow: hidden; }
+  #r3d-canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: none; cursor: grab; }
+  .r3d-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0 4px; }
+  .r3d-seg { display: inline-flex; border: 1px solid #3a4150; border-radius: 8px; overflow: hidden; }
+  .r3d-seg button, .r3d-bar button.plain { background: #1b2029; color: #cfd6e4; border: 0; padding: 9px 14px; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .r3d-bar button.plain { border: 1px solid #3a4150; border-radius: 8px; }
+  .r3d-seg button[aria-pressed="true"] { background: #2563eb; color: #fff; }
+  #r3d-slider { flex: 1 1 200px; min-width: 140px; height: 36px; }
+  #r3d-status, .cap { font-size: 13px; opacity: .85; }
+  a { color: #8ab4ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Reality View from one dashcam: Gaussian scene viewer</h1>
+  <p class="note">This is the first, untrained baseline of the project. The colours are camera pixels projected into 3-D, and the diffusion model is an off-the-shelf SD-Turbo with a depth ControlNet that was not trained for this task. Turned away from the camera, the scene shows holes, stretched facades and speckle. It does not reach the Tesla-style look it was aiming for. See the <a href="../README.md">README</a> for numbers.</p>
+
+  <h2>Demo (own drive, Ho Chi Minh City, District 1 to Tan Binh)</h2>
+  <video controls muted loop playsinline src="data/demo.mp4"></video>
+  <p class="cap">Left: the real camera. Middle: the Gaussian scene memory seen by a chase camera, with the predicted path as a blue ribbon. Right: the same render passed through the one-step fixer.</p>
+
+  <h2>Rotate it yourself</h2>
+  <p class="cap">Two keyframes of the Gaussian map (3.0 s and 9.0 s into the drive). Drag to orbit, scroll or pinch to zoom, right-drag or two fingers to pan. Needs WebGL2. Everything loads from this folder; no network access is needed.</p>
+  <div class="r3d-wrap"><canvas id="r3d-canvas" aria-label="3-D Gaussian scene, orbit with mouse or touch"></canvas></div>
+  <div class="r3d-bar">
+    <div class="r3d-seg" role="group" aria-label="Raw vs fixed colours">
+      <button id="r3d-raw" aria-pressed="false">Raw (back-projected)</button>
+      <button id="r3d-photo" aria-pressed="true">After fixer</button>
+    </div>
+    <label>Keyframe <input id="r3d-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Keyframe"> <span id="r3d-time">t = 0.0 s</span></label>
+    <label><input id="r3d-ribbon" type="checkbox" checked> Path ribbon</label>
+    <button class="plain" id="r3d-reset">Reset view</button>
+  </div>
+  <p id="r3d-status">Loading...</p>
+  <p class="cap">Data: own drive. Format: antimatter15 .splat (32 bytes per Gaussian). Gaussians here are isotropic round blobs, not oriented surfaces.</p>
+</div>
+<script src="viewer.js"></script>
+</body>
+</html>
