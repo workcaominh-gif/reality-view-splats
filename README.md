@@ -9,7 +9,7 @@ An attempt to build a Tesla-style "Reality View" from a single dashcam: a third-
 <!-- inline-videos -->
 These play right here on GitHub (smaller copies; the full-quality files are in `media/`).
 
-**Staged all drives 3way** ([full-quality file](media/stageD_all_drives_3way.mp4))
+**Stage D on five Waymo drives: per-drive splat fit / photoreal chase view / real camera. Upper bound, not a single-camera model: it uses Waymo's five cameras, ground-truth poses, tracks and future path, and the fit saw future frames** ([full-quality file](media/stageD_all_drives_3way.mp4))
 
 https://github.com/user-attachments/assets/70e0255e-5ac3-4a21-a4fb-05add280880c
 
@@ -29,15 +29,15 @@ https://github.com/user-attachments/assets/64953cba-2b66-4b10-af20-e1b8eed9d949
 
 https://github.com/user-attachments/assets/6a176b40-f3af-455f-8898-2b40279ad0e9
 
-**Reality6 p1 q1 baseline** ([full-quality file](media/reality6_p1_q1_baseline.mp4))
+**Reality6, the honest single-camera version (untrained baseline) on the author's own drive: real camera / splat render / diffusion fixer. The fixer output smears; it scores worse than the plain splat render** ([full-quality file](media/reality6_p1_q1_baseline.mp4))
 
 https://github.com/user-attachments/assets/3f7981cc-1f50-4602-a072-c65b55e330f3
 
-**Reality v5 city** ([full-quality file](media/reality_v5_city.mp4))
+**Earlier feed-forward splat head from the multi-head model (V5), Waymo validation drive: blurry, no photographic texture** ([full-quality file](media/reality_v5_city.mp4))
 
 https://github.com/user-attachments/assets/9076ad33-cef9-4052-96ee-c20b05214274
 
-**Reality v7 dense city sky fix** ([full-quality file](media/reality_v7_dense_city_sky_fix.mp4))
+**Same feed-forward splat head at V7, with a sky fix, Waymo validation drive** ([full-quality file](media/reality_v7_dense_city_sky_fix.mp4))
 
 https://github.com/user-attachments/assets/a94b1e9c-d82c-4fb0-983c-ec3024207f25
 
